@@ -32,6 +32,7 @@ import { PersonalOAuthProvider } from "./oauth/provider.js";
 import { WorkerHub } from "./worker-hub.js";
 import { registerTools } from "./mcp/tools.js";
 import { registerOwnerActionBridgeRejectionRoutes } from "./owner-action-bridge.js";
+import { registerDashboardRoutes } from "./dashboard-routes.js";
 import { registerBoardExtensionRoutes } from "./board-extensions/routes.js";
 import { publicBoardFeedDemo } from "./board-extensions/public-demo.js";
 import {
@@ -368,6 +369,7 @@ export async function startRelay(cfg: RelayConfig): Promise<{
       });
     }
   });
+  registerDashboardRoutes(app, cfg, boardReadAuth, boardWriteAuth);
   registerBoardExtensionRoutes(app, cfg, boardReadAuth, boardWriteAuth);
   registerEvolutionRoutes(app, cfg, hub);
   registerWorldRoutes(app, cfg, hub, boardReadAuth);
