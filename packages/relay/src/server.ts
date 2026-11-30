@@ -31,6 +31,7 @@ import { OAuthStore } from "./oauth/store.js";
 import { PersonalOAuthProvider } from "./oauth/provider.js";
 import { WorkerHub } from "./worker-hub.js";
 import { registerTools } from "./mcp/tools.js";
+import { registerOwnerActionBridgeRejectionRoutes } from "./owner-action-bridge.js";
 import { registerBoardExtensionRoutes } from "./board-extensions/routes.js";
 import { publicBoardFeedDemo } from "./board-extensions/public-demo.js";
 import {
@@ -93,6 +94,8 @@ export async function startRelay(cfg: RelayConfig): Promise<{
   app.set("trust proxy", 1);
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: false }));
+  // Keep browser credentials from gaining mission lifecycle authority.
+  registerOwnerActionBridgeRejectionRoutes(app);
 
   const issuerUrl = new URL(cfg.publicBaseUrl);
   const resourceServerUrl = new URL(cfg.publicBaseUrl + "/mcp");
