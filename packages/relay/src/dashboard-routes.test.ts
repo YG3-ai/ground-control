@@ -26,7 +26,7 @@ describe("dashboard HTTP boundary", () => {
       expect(bad.status).toBe(403);
       const good = await fetch(url + "/private-project", { method: "PUT", headers: { "x-test-owner": "yes", "origin": "https://ground.example", "x-ground-dashboard-edit": "1", "content-type": "application/json" }, body });
       expect(good.status).toBe(200);
-      expect((await (await fetch(url, { headers: { "x-test-owner": "yes" } })).json() as { projects: Array<{ id: string }> }).projects[0].id).toBe("private-project");
+      expect((await (await fetch(url, { headers: { "x-test-owner": "yes" } })).json() as { projects: Array<{ id: string }> }).projects.map((project) => project.id)).toContain("private-project");
     } finally { await new Promise<void>((resolve) => server.close(() => resolve())); rmSync(directory, { recursive: true, force: true }); }
   });
 });

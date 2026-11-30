@@ -194,9 +194,9 @@ describe("board spatial interactions (playwright)", () => {
     const page = await browser.newPage({ viewport: VIEWPORT });
     const [, liveReq] = await Promise.all([
       openBoard(page, `${baseUrl}/board`, true),
-      page.waitForRequest((r) => r.url().includes("world-live.mp4"), { timeout: 15_000 }),
+      page.waitForRequest((r) => /world-live(?:-1080|-1440|-4k)?\.mp4/.test(r.url()), { timeout: 15_000 }),
     ]);
-    expect(liveReq.url()).toContain("world-live.mp4");
+    expect(liveReq.url()).toMatch(/world-live(?:-1080|-1440|-4k)?\.mp4/);
     const video = page.locator("#lm-world-live");
     await page.evaluate(() => {
       const v = document.getElementById("lm-world-live");

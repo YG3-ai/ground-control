@@ -52,7 +52,9 @@ export class DashboardStore {
             return project.id === entry.name ? [project] : [];
           } catch { return []; }
         }).sort((a, b) => a.name.localeCompare(b.name));
-      return projects.length ? projects : [structuredClone(standardProject)];
+      return projects.some((project) => project.id === standardProject.id)
+        ? projects
+        : [structuredClone(standardProject), ...projects];
     } catch { return [structuredClone(standardProject)]; }
   }
 

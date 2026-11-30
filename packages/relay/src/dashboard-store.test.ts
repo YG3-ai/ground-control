@@ -11,7 +11,7 @@ describe("local project dashboards", () => {
       const store = new DashboardStore(root);
       expect(store.list()).toEqual([standardProject]);
       const project = store.save({ id: "my-project", name: "My Project", dashboards: [{ id: "overview", name: "Overview", widgets: [{ id: "work", kind: "missions", title: "Work" }] }] });
-      expect(store.list()).toEqual([project]);
+      expect(store.list()).toEqual([standardProject, project]);
       expect(readFileSync(join(root, "projects", "my-project", "dashboards.json"), "utf8")).toContain('"my-project"');
     } finally { rmSync(root, { recursive: true, force: true }); }
   });
